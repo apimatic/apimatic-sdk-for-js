@@ -26,6 +26,7 @@ async generateV2SdkViaBuildInputAsync(
   language: SdkLanguages,
   stability: StabilityLevelTag,
   xApiMaticCallbackUrl?: string,
+  scope?: SdkScope,
   requestOptions?: RequestOptions
 ): Promise<ApiResponse<SdkGenerationAsyncResponse>>
 ```
@@ -43,6 +44,7 @@ This endpoint requires [Authorization](../../doc/auth/custom-header-signature.md
 | `language` | [`SdkLanguages`](../../doc/models/sdk-languages.md) | Form, Required | Languages for which SDKs can be generated. |
 | `stability` | [`StabilityLevelTag`](../../doc/models/stability-level-tag.md) | Form, Required | The stability level of the generated SDK. |
 | `xApiMaticCallbackUrl` | `string \| undefined` | Header, Optional | Optional header containing callback url. This url will be called by the server once the SDK generation completes |
+| `scope` | [`SdkScope \| undefined`](../../doc/models/sdk-scope.md) | Form, Optional | What the generation produces. When it is not sent, only the SDK is generated.<br><br>**Default**: `SdkScope.Sdk` |
 | `requestOptions` | `RequestOptions \| undefined` | Optional | Pass additional request options. |
 
 ## Response Type
@@ -62,12 +64,16 @@ const language = SdkLanguages.Csharp;
 
 const stability = StabilityLevelTag.Stable;
 
+const scope = SdkScope.Sdk;
+
 try {
   const response = await v2SdkGenerationController.generateV2SdkViaBuildInputAsync(
     contentType,
     file,
     language,
-    stability
+    stability,
+    undefined,
+    scope
   );
 
   // Extracting fully parsed response body.

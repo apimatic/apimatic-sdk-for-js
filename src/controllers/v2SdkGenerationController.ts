@@ -15,6 +15,7 @@ import {
   sdkGenerationStatusResponseSchema,
 } from '../models/sdkGenerationStatusResponse.js';
 import { SdkLanguages, sdkLanguagesSchema } from '../models/sdkLanguages.js';
+import { SdkScope, sdkScopeSchema } from '../models/sdkScope.js';
 import {
   StabilityLevelTag,
   stabilityLevelTagSchema,
@@ -36,6 +37,8 @@ export class V2SdkGenerationController extends BaseController {
    * @param stability              The stability level of the generated SDK.
    * @param xApiMaticCallbackUrl   Optional header containing callback url. This url will be
    *                                                    called by the server once the SDK generation completes
+   * @param scope                  What the generation produces. When it is not sent, only the
+   *                                                    SDK is generated.
    * @return Response from the API call
    */
   async generateV2SdkViaBuildInputAsync(
@@ -44,6 +47,7 @@ export class V2SdkGenerationController extends BaseController {
     language: SdkLanguages,
     stability: StabilityLevelTag,
     xApiMaticCallbackUrl?: string,
+    scope?: SdkScope,
     requestOptions?: RequestOptions
   ): Promise<ApiResponse<SdkGenerationAsyncResponse>> {
     const req = this.createRequest('POST', '/sdk/v2');
@@ -52,6 +56,7 @@ export class V2SdkGenerationController extends BaseController {
       language: [language, sdkLanguagesSchema],
       stability: [stability, stabilityLevelTagSchema],
       xApiMaticCallbackUrl: [xApiMaticCallbackUrl, optional(string())],
+      scope: [scope, optional(sdkScopeSchema)],
     });
     req.header('Content-Type', mapped.contentType);
     req.header('X-APIMatic-CallbackUrl', mapped.xApiMaticCallbackUrl);
@@ -59,6 +64,7 @@ export class V2SdkGenerationController extends BaseController {
       file: file,
       language: mapped.language,
       stability: mapped.stability,
+      scope: mapped.scope,
     });
     req.throwOn(400, ProblemDetailsError, 'Bad Request');
     req.throwOn(401, UnauthorizedResponseError, 'Unauthorized');
