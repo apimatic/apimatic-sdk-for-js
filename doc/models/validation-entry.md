@@ -20,32 +20,31 @@
 | `additionalReferences` | `string[] \| undefined` | Optional | - |
 | `additionalProperties` | `Record<string, unknown>` | Optional | - |
 
-## Example (as JSON)
+## Example
 
-```json
-{
-  "message": "message0",
-  "lineInfo": {
-    "startLineNumber": 162,
-    "startLinePosition": 6,
-    "endLineNumber": 142,
-    "endLinePosition": 74,
-    "exampleAdditionalProperty": {
-      "key1": "val1",
-      "key2": "val2"
-    }
+```ts
+import { ValidationEntry } from 'apimatic-apilib';
+
+const validationEntry: ValidationEntry = {
+  message: 'message2',
+  lineInfo: {
+    startLineNumber: 162,
+    startLinePosition: 6,
+    endLineNumber: 142,
+    endLinePosition: 74,
+    additionalProperties: {
+      'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
+    },
   },
-  "jsonReferencePath": "jsonReferencePath6",
-  "fileReference": "fileReference2",
-  "metadata": {
-    "key0": "metadata3",
-    "key1": "metadata4"
+  jsonReferencePath: 'jsonReferencePath8',
+  fileReference: 'fileReference0',
+  metadata: {
+    'key0': 'metadata9'
   },
-  "ruleDocumentationReference": "ruleDocumentationReference0",
-  "exampleAdditionalProperty": {
-    "key1": "val1",
-    "key2": "val2"
-  }
-}
+  ruleDocumentationReference: 'ruleDocumentationReference2',
+  additionalProperties: {
+    'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
+  },
+};
 ```
 

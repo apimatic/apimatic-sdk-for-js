@@ -12,17 +12,13 @@
 | `status` | [`Status`](../../doc/models/status.md) | Required | - |
 | `errors` | `Record<string, unknown> \| undefined` | Optional | - |
 
-## Example (as JSON)
+## Example
 
-```json
-{
-  "status": "InProgress",
-  "errors": {
-    "key0": {
-      "key1": "val1",
-      "key2": "val2"
-    }
-  }
-}
+```ts
+import { PortalGenerationStatusResponse, Status } from 'apimatic-apilib';
+
+const portalGenerationStatusResponse: PortalGenerationStatusResponse = {
+  status: Status.InProgress,
+};
 ```
 

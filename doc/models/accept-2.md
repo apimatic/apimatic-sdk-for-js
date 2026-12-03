@@ -13,7 +13,9 @@
 
 ## Example
 
-```
-application/vnd.apimatic.apiEntity.full.v1+json
+```ts
+import { Accept2 } from 'apimatic-apilib';
+
+const accept2 = Accept2.EnumApplicationvndapimaticapiEntityfullv1Json;
 ```
 

@@ -15,16 +15,17 @@
 | `download` | `string` | Required | - |
 | `additionalProperties` | `Record<string, unknown>` | Optional | - |
 
-## Example (as JSON)
+## Example
 
-```json
-{
-  "status": "status8",
-  "download": "download0",
-  "exampleAdditionalProperty": {
-    "key1": "val1",
-    "key2": "val2"
-  }
-}
+```ts
+import { Links } from 'apimatic-apilib';
+
+const links: Links = {
+  status: 'status6',
+  download: 'download8',
+  additionalProperties: {
+    'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
+  },
+};
 ```
 

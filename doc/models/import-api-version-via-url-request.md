@@ -17,16 +17,17 @@ This structure contains details of importing a new API Version
 | `url` | `string` | Required | The URL for the API specification file.<br><br>**Note:** This URL should be publicly accessible. |
 | `additionalProperties` | `Record<string, unknown>` | Optional | - |
 
-## Example (as JSON)
+## Example
 
-```json
-{
-  "version_override": "1.2.3",
-  "url": "https://petstore.swagger.io/v2/swagger.json",
-  "exampleAdditionalProperty": {
-    "key1": "val1",
-    "key2": "val2"
-  }
-}
+```ts
+import { ImportApiVersionViaUrlRequest } from 'apimatic-apilib';
+
+const importApiVersionViaUrlRequest: ImportApiVersionViaUrlRequest = {
+  versionOverride: '1.2.3',
+  url: 'https://petstore.swagger.io/v2/swagger.json',
+  additionalProperties: {
+    'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
+  },
+};
 ```
 

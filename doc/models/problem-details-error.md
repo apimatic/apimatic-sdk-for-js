@@ -19,23 +19,14 @@
 | `errors` | `Record<string, unknown> \| undefined` | Optional | - |
 | `additionalProperties` | `Record<string, unknown>` | Optional | - |
 
-## Example (as JSON)
+## Example
 
-```json
-{
-  "type": "https://tools.ietf.org/html/rfc7231#section-6.5.1",
-  "title": "One or more validation errors occurred.",
-  "status": 400,
-  "detail": "One or more validation failures have occurred",
-  "instance": "/api/portal",
-  "errors": {
-    "": [
-      "Build file not found"
-    ]
-  },
-  "exampleAdditionalProperty": {
-    "key1": "val1",
-    "key2": "val2"
+```ts
+try {
+  // make the API call
+} catch (error) {
+  if (error instanceof ProblemDetailsError) {
+    console.log(error.result);
   }
 }
 ```

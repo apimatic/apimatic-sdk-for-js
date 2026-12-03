@@ -19,7 +19,7 @@ import {
   StabilityLevelTag,
   stabilityLevelTagSchema,
 } from '../models/stabilityLevelTag.js';
-import { optional, string } from '../schema.js';
+import { boolean, optional, string } from '../schema.js';
 import { BaseController } from './baseController.js';
 import { InternalServerErrorResponseError } from '../errors/internalServerErrorResponseError.js';
 import { ProblemDetailsError } from '../errors/problemDetailsError.js';
@@ -36,6 +36,8 @@ export class V2SdkGenerationController extends BaseController {
    * @param stability              The stability level of the generated SDK.
    * @param xApiMaticCallbackUrl   Optional header containing callback url. This url will be
    *                                                    called by the server once the SDK generation completes
+   * @param includeTests           Also generate the SDK's tests project. Available for C# only.
+   *                                                    When it is not sent, only the SDK is generated.
    * @return Response from the API call
    */
   async generateV2SdkViaBuildInputAsync(
@@ -44,6 +46,7 @@ export class V2SdkGenerationController extends BaseController {
     language: SdkLanguages,
     stability: StabilityLevelTag,
     xApiMaticCallbackUrl?: string,
+    includeTests?: boolean,
     requestOptions?: RequestOptions
   ): Promise<ApiResponse<SdkGenerationAsyncResponse>> {
     const req = this.createRequest('POST', '/sdk/v2');
@@ -52,6 +55,7 @@ export class V2SdkGenerationController extends BaseController {
       language: [language, sdkLanguagesSchema],
       stability: [stability, stabilityLevelTagSchema],
       xApiMaticCallbackUrl: [xApiMaticCallbackUrl, optional(string())],
+      includeTests: [includeTests, optional(boolean())],
     });
     req.header('Content-Type', mapped.contentType);
     req.header('X-APIMatic-CallbackUrl', mapped.xApiMaticCallbackUrl);
@@ -59,6 +63,7 @@ export class V2SdkGenerationController extends BaseController {
       file: file,
       language: mapped.language,
       stability: mapped.stability,
+      includeTests: mapped.includeTests,
     });
     req.throwOn(400, ProblemDetailsError, 'Bad Request');
     req.throwOn(401, UnauthorizedResponseError, 'Unauthorized');

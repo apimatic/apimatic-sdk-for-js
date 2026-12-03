@@ -17,16 +17,17 @@ This structure encapsulates all the attributes of an API Endpoints Group.
 | `description` | `string` | Required | - |
 | `additionalProperties` | `Record<string, unknown>` | Optional | - |
 
-## Example (as JSON)
+## Example
 
-```json
-{
-  "name": "Petstore",
-  "description": "Everything about your pets",
-  "exampleAdditionalProperty": {
-    "key1": "val1",
-    "key2": "val2"
-  }
-}
+```ts
+import { EndpointsGroup } from 'apimatic-apilib';
+
+const endpointsGroup: EndpointsGroup = {
+  name: 'Petstore',
+  description: 'Everything about your pets',
+  additionalProperties: {
+    'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
+  },
+};
 ```
 
