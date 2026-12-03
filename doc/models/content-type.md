@@ -13,7 +13,9 @@
 
 ## Example
 
-```
-multipart/form-data
+```ts
+import { ContentType } from 'apimatic-apilib';
+
+const contentType = ContentType.EnumMultipartformdata;
 ```
 

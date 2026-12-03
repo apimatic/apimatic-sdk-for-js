@@ -28,7 +28,9 @@ The structure contains API specification formats that Transformer can convert to
 
 ## Example
 
-```
-APIMATIC
+```ts
+import { ExportFormats } from 'apimatic-apilib';
+
+const exportFormats = ExportFormats.Swagger20;
 ```
 

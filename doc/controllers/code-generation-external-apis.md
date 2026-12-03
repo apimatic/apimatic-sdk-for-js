@@ -66,9 +66,7 @@ const file = new FileWrapper(fs.createReadStream('dummy_file'));
 
 const template = Platforms.CsNetStandardLib;
 
-const queryParameters: Record<string, string> = {
-  'key0': 'additionalQueryParams2'
-};
+const queryParameters: Record<string, string> = {};
 
 try {
   const response = await codeGenerationExternalApisController.generateSdkViaFile(

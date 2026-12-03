@@ -18,17 +18,18 @@ The user can specify multiple servers within an environment. A server comprises 
 | `url` | `string` | Required | Server URL |
 | `additionalProperties` | `Record<string, unknown>` | Optional | - |
 
-## Example (as JSON)
+## Example
 
-```json
-{
-  "id": "5be0a21a83b41d0d8cdcd831",
-  "name": "default",
-  "url": "{defaultServerUrl}",
-  "exampleAdditionalProperty": {
-    "key1": "val1",
-    "key2": "val2"
-  }
-}
+```ts
+import { Server } from 'apimatic-apilib';
+
+const server: Server = {
+  id: '5be0a21a83b41d0d8cdcd831',
+  name: 'default',
+  url: '{defaultServerUrl}',
+  additionalProperties: {
+    'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
+  },
+};
 ```
 

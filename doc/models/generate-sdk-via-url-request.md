@@ -15,16 +15,17 @@
 | `template` | [`Platforms`](../../doc/models/platforms.md) | Required | The structure contains platforms that APIMatic CodeGen can generate SDKs and Docs in.<br><br>**Default**: `Platforms.CsNetStandardLib` |
 | `additionalProperties` | `Record<string, unknown>` | Optional | - |
 
-## Example (as JSON)
+## Example
 
-```json
-{
-  "url": "http://petstore.swagger.io/v2/swagger.json",
-  "template": "CS_NET_STANDARD_LIB",
-  "exampleAdditionalProperty": {
-    "key1": "val1",
-    "key2": "val2"
-  }
-}
+```ts
+import { GenerateSdkViaUrlRequest, Platforms } from 'apimatic-apilib';
+
+const generateSdkViaUrlRequest: GenerateSdkViaUrlRequest = {
+  url: 'http://petstore.swagger.io/v2/swagger.json',
+  template: Platforms.CsNetStandardLib,
+  additionalProperties: {
+    'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
+  },
+};
 ```
 

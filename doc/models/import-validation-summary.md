@@ -17,20 +17,21 @@
 | `messages` | `string[]` | Required | - |
 | `additionalProperties` | `Record<string, unknown>` | Optional | - |
 
-## Example (as JSON)
+## Example
 
-```json
-{
-  "success": true,
-  "errors": [],
-  "warnings": [],
-  "messages": [
-    "One or more elements in the API specification has a missing description field."
+```ts
+import { ImportValidationSummary } from 'apimatic-apilib';
+
+const importValidationSummary: ImportValidationSummary = {
+  success: true,
+  errors: [],
+  warnings: [],
+  messages: [
+    'One or more elements in the API specification has a missing description field.'
   ],
-  "exampleAdditionalProperty": {
-    "key1": "val1",
-    "key2": "val2"
-  }
-}
+  additionalProperties: {
+    'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
+  },
+};
 ```
 

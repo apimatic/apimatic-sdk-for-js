@@ -21,7 +21,9 @@ Languages for which SDKs can be generated.
 
 ## Example
 
-```
-csharp
+```ts
+import { SdkLanguages } from 'apimatic-apilib';
+
+const sdkLanguages = SdkLanguages.Go;
 ```
 

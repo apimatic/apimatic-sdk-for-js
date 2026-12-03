@@ -16,15 +16,13 @@ The structure contain attribute details of a parameter type.
 | `id` | `string` | Required | Unique Attribute Identifier |
 | `additionalProperties` | `Record<string, unknown>` | Optional | - |
 
-## Example (as JSON)
+## Example
 
-```json
-{
-  "id": "5be1603083b41d0b50110551",
-  "exampleAdditionalProperty": {
-    "key1": "val1",
-    "key2": "val2"
-  }
-}
+```ts
+import { Attributes } from 'apimatic-apilib';
+
+const attributes: Attributes = {
+  id: '5be1603083b41d0b50110551',
+};
 ```
 

@@ -18,17 +18,18 @@ This structure helps specify additional test configurations which affects how te
 | `configuration` | `unknown` | Required | The parameters allows to provide values for configuration file for use in the test environment |
 | `additionalProperties` | `Record<string, unknown>` | Optional | - |
 
-## Example (as JSON)
+## Example
 
-```json
-{
-  "precisionDelta": 0.01,
-  "testTimeout": 30,
-  "configuration": {},
-  "exampleAdditionalProperty": {
-    "key1": "val1",
-    "key2": "val2"
-  }
-}
+```ts
+import { TestGenSettings } from 'apimatic-apilib';
+
+const testGenSettings: TestGenSettings = {
+  precisionDelta: 0.01,
+  testTimeout: 30,
+  configuration: {  },
+  additionalProperties: {
+    'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
+  },
+};
 ```
 

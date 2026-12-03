@@ -14,14 +14,14 @@
 | `message` | `string \| undefined` | Optional | - |
 | `additionalProperties` | `Record<string, unknown>` | Optional | - |
 
-## Example (as JSON)
+## Example
 
-```json
-{
-  "message": "An error has occurred.",
-  "exampleAdditionalProperty": {
-    "key1": "val1",
-    "key2": "val2"
+```ts
+try {
+  // make the API call
+} catch (error) {
+  if (error instanceof InternalServerErrorResponseError) {
+    console.log(error.result);
   }
 }
 ```

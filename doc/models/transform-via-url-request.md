@@ -17,16 +17,17 @@ This structure puts together the URL of the file to be transformed, along with t
 | `exportFormat` | [`ExportFormats`](../../doc/models/export-formats.md) | Required | The structure contains API specification formats that Transformer can convert to. |
 | `additionalProperties` | `Record<string, unknown>` | Optional | - |
 
-## Example (as JSON)
+## Example
 
-```json
-{
-  "url": "https://petstore.swagger.io/v2/swagger.json",
-  "export_format": "APIMATIC",
-  "exampleAdditionalProperty": {
-    "key1": "val1",
-    "key2": "val2"
-  }
-}
+```ts
+import { ExportFormats, TransformViaUrlRequest } from 'apimatic-apilib';
+
+const transformViaUrlRequest: TransformViaUrlRequest = {
+  url: 'https://petstore.swagger.io/v2/swagger.json',
+  exportFormat: ExportFormats.Apimatic,
+  additionalProperties: {
+    'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
+  },
+};
 ```
 

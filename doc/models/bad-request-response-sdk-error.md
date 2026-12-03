@@ -16,14 +16,14 @@ Standard JSON error response for bad requests
 | `message` | `string \| undefined` | Optional | Error message describing the bad request |
 | `additionalProperties` | `Record<string, unknown>` | Optional | - |
 
-## Example (as JSON)
+## Example
 
-```json
-{
-  "message": "Bad Request",
-  "exampleAdditionalProperty": {
-    "key1": "val1",
-    "key2": "val2"
+```ts
+try {
+  // make the API call
+} catch (error) {
+  if (error instanceof BadRequestResponseSdkError) {
+    console.log(error.result);
   }
 }
 ```

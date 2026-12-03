@@ -14,14 +14,14 @@
 | `message` | `string \| undefined` | Optional | - |
 | `additionalProperties` | `Record<string, unknown>` | Optional | - |
 
-## Example (as JSON)
+## Example
 
-```json
-{
-  "message": "Authorization has been denied for this request.",
-  "exampleAdditionalProperty": {
-    "key1": "val1",
-    "key2": "val2"
+```ts
+try {
+  // make the API call
+} catch (error) {
+  if (error instanceof UnauthorizedResponseError) {
+    console.log(error.result);
   }
 }
 ```

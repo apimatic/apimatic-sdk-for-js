@@ -17,18 +17,19 @@
 | `description` | `string` | Required | Scope Description |
 | `additionalProperties` | `Record<string, unknown>` | Optional | - |
 
-## Example (as JSON)
+## Example
 
-```json
-{
-  "id": "5be0a21a83b41d0d8cdcd81d",
-  "name": "readpets",
-  "value": "read:pets",
-  "description": "read your pets",
-  "exampleAdditionalProperty": {
-    "key1": "val1",
-    "key2": "val2"
-  }
-}
+```ts
+import { AuthScope } from 'apimatic-apilib';
+
+const authScope: AuthScope = {
+  id: '5be0a21a83b41d0d8cdcd81d',
+  name: 'readpets',
+  value: 'read:pets',
+  description: 'read your pets',
+  additionalProperties: {
+    'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
+  },
+};
 ```
 

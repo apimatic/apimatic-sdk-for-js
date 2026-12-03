@@ -16,7 +16,9 @@ The stability level of the generated SDK.
 
 ## Example
 
-```
-stable
+```ts
+import { StabilityLevelTag } from 'apimatic-apilib';
+
+const stabilityLevelTag = StabilityLevelTag.Beta;
 ```
 

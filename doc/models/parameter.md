@@ -29,34 +29,34 @@ Parameters are options passed with the endpoint
 | `paramFormat` | `string` | Required | Specify Parameter Format |
 | `additionalProperties` | `Record<string, unknown>` | Optional | - |
 
-## Example (as JSON)
+## Example
 
-```json
-{
-  "optional": false,
-  "type": "test\\r\\nstringEncoding",
-  "constant": false,
-  "isArray": false,
-  "isStream": false,
-  "isAttribute": false,
-  "isMap": false,
-  "attributes": {
-    "id": "5be1603083b41d0b50110551",
-    "exampleAdditionalProperty": {
-      "key1": "val1",
-      "key2": "val2"
-    }
+```ts
+import { Parameter } from 'apimatic-apilib';
+
+const parameter: Parameter = {
+  optional: false,
+  type: 'test\\r\\nstringEncoding',
+  constant: false,
+  isArray: false,
+  isStream: false,
+  isAttribute: false,
+  isMap: false,
+  attributes: {
+    id: '5be1603083b41d0b50110551',
+    additionalProperties: {
+      'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
+    },
   },
-  "nullable": false,
-  "id": "5a4e8675b724bb198c289f7a",
-  "name": "body",
-  "description": "description8",
-  "defaultValue": "defaultValue4",
-  "ParamFormat": "Body",
-  "exampleAdditionalProperty": {
-    "key1": "val1",
-    "key2": "val2"
-  }
-}
+  nullable: false,
+  id: '5a4e8675b724bb198c289f7a',
+  name: 'body',
+  description: 'description4',
+  defaultValue: 'defaultValue0',
+  paramFormat: 'Body',
+  additionalProperties: {
+    'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
+  },
+};
 ```
 

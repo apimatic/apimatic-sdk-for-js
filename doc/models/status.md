@@ -15,3 +15,11 @@
 | `SubscriptionError` |
 | `Failed` |
 
+## Example
+
+```ts
+import { Status } from 'apimatic-apilib';
+
+const status = Status.SubscriptionError;
+```
+

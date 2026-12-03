@@ -24,23 +24,24 @@ The Code Generation structure encapsulates all the  the details of an SDK genera
 | `apiEntityId` | `string` | Required | Unique API Entity Identifier |
 | `additionalProperties` | `Record<string, unknown>` | Optional | - |
 
-## Example (as JSON)
+## Example
 
-```json
-{
-  "id": "5be08b2d83b41d0d8cdb3289",
-  "template": "CS_NET_STANDARD_LIB",
-  "generatedFile": "https://api.apimatic.io/code-generations/5be08b2d83b41d0d8cdb3289/generated-sdk",
-  "generatedOn": "11/05/2018 18:25:46",
-  "hashCode": "77BDA4F625EF512B336D0A77CE2BB2B6",
-  "codeGenerationSource": "Api",
-  "codeGenVersion": "1",
-  "success": true,
-  "apiEntityId": "5be012963270e339f88005d0",
-  "exampleAdditionalProperty": {
-    "key1": "val1",
-    "key2": "val2"
-  }
-}
+```ts
+import { ApiEntityCodeGeneration, Platforms } from 'apimatic-apilib';
+
+const apiEntityCodeGeneration: ApiEntityCodeGeneration = {
+  id: '5be08b2d83b41d0d8cdb3289',
+  template: Platforms.CsNetStandardLib,
+  generatedFile: 'https://api.apimatic.io/code-generations/5be08b2d83b41d0d8cdb3289/generated-sdk',
+  generatedOn: '2018-11-05T18:25:46Z',
+  hashCode: '77BDA4F625EF512B336D0A77CE2BB2B6',
+  codeGenerationSource: 'Api',
+  codeGenVersion: '1',
+  success: true,
+  apiEntityId: '5be012963270e339f88005d0',
+  additionalProperties: {
+    'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
+  },
+};
 ```
 

@@ -50,9 +50,7 @@ const contentType = ContentType.EnumMultipartformdata;
 
 const file = new FileWrapper(fs.createReadStream('dummy_file'));
 
-const queryParameters: Record<string, string> = {
-  'key0': 'additionalQueryParams2'
-};
+const queryParameters: Record<string, string> = {};
 
 try {
   const response = await tableOfContentsController.generateTocData(

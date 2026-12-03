@@ -21,7 +21,9 @@ The structure contains platforms that APIMatic CodeGen can generate SDKs and Doc
 
 ## Example
 
-```
-CS_NET_STANDARD_LIB
+```ts
+import { Platforms } from 'apimatic-apilib';
+
+const platforms = Platforms.JavaEclipseJreLib;
 ```
 

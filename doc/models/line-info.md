@@ -17,18 +17,19 @@
 | `endLinePosition` | `number` | Required | - |
 | `additionalProperties` | `Record<string, unknown>` | Optional | - |
 
-## Example (as JSON)
+## Example
 
-```json
-{
-  "startLineNumber": 146,
-  "startLinePosition": 46,
-  "endLineNumber": 166,
-  "endLinePosition": 234,
-  "exampleAdditionalProperty": {
-    "key1": "val1",
-    "key2": "val2"
-  }
-}
+```ts
+import { LineInfo } from 'apimatic-apilib';
+
+const lineInfo: LineInfo = {
+  startLineNumber: 162,
+  startLinePosition: 6,
+  endLineNumber: 142,
+  endLinePosition: 74,
+  additionalProperties: {
+    'exampleAdditionalProperty': { 'key1': 'val1', 'key2': 'val2' }
+  },
+};
 ```
 
