@@ -68,7 +68,6 @@ export type { PortalGenerationStatusResponse } from './models/portalGenerationSt
 export type { SdkGenerationAsyncResponse } from './models/sdkGenerationAsyncResponse.js';
 export type { SdkGenerationStatusResponse } from './models/sdkGenerationStatusResponse.js';
 export { SdkLanguages } from './models/sdkLanguages.js';
-export { SdkScope } from './models/sdkScope.js';
 export type { Server } from './models/server.js';
 export type { ServerConfiguration } from './models/serverConfiguration.js';
 export { StabilityLevelTag } from './models/stabilityLevelTag.js';
